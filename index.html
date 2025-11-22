@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="animated-gradient-background"></div>
+  <div class="center-container">
+    <div class="container glass">
+      <div class="quote-top">
+        "Push yourself, because no one else is going to do it for you."
+      </div>
+      <div class="logo-title">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff6f00" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12l6 6L20 6"></path>
+        </svg>
+        <h1>To-Do List</h1>
+      </div>
+      <form id="todo-form">
+        <input type="text" id="todo-input" placeholder="Add a new task..." required />
+        <button type="submit" id="add-btn">Add</button>
+      </form>
+      <div class="progress-container" aria-label="Task progress">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <ul id="todo-list" aria-live="polite" aria-relevant="additions removals"></ul>
+      <div class="motivation-meter">🏆</div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

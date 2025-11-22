@@ -1,0 +1,254 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* Animated Gradient BG */
+.animated-gradient-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(120deg, #ff6f00, #f9d423, #ff4e50, #ffc107);
+  background-size: 400% 400%;
+  animation: gradientShift 30s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Center using Flex */
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  z-index: 1;
+  position: relative;
+}
+
+/* Main Card */
+.container {
+  position: relative;
+  background: rgba(255, 251, 230, 0.98);
+  padding: 2.3rem 2rem 2rem 2rem;
+  max-width: 400px;
+  width: 90vw;
+  border-radius: 20px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.13);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: saturate(130%) blur(10px);
+}
+
+/* Quote inside card, always visible */
+.quote-top {
+  font-weight: 900;
+  font-size: 2rem;
+  color: #ff6f00;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 1.3rem;
+  margin-top: 0;
+  word-break: break-word;
+  width: 100%;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.logo-title svg {
+  stroke: #ff6f00;
+  width: 40px;
+  height: 40px;
+}
+
+.logo-title h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ff6f00;
+  margin: 0;
+  user-select: none;
+}
+
+#todo-form {
+  width: 100%;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+#todo-input {
+  flex-grow: 1;
+  padding: 1.1rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #ffd180;
+  font-size: 1.1rem;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.3s ease;
+}
+
+#todo-input:focus {
+  border-color: #ff6f00;
+}
+
+#add-btn {
+  background: #ff6f00;
+  border: none;
+  border-radius: 12px;
+  padding: 0 1.1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 15px rgba(255, 111, 0, 0.35);
+  transition: background-color 0.2s;
+}
+
+#add-btn:hover,
+#add-btn:focus {
+  background-color: #ff8830;
+  outline: none;
+}
+
+.progress-container {
+  width: 100%;
+  height: 15px;
+  background: #ffe0b2;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.13);
+  margin-bottom: 1.2rem;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #ff6f00;
+  border-radius: 10px 0 0 10px;
+  transition: width 0.5s ease;
+}
+
+/* List styling */
+#todo-list {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  max-height: 38vh;
+  overflow-y: auto;
+}
+
+.todo-item {
+  background: #fffcdc;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-size: 1.07rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+  transition: background 0.2s;
+}
+
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  color: #333;
+  margin-right: 0.9rem;
+  user-select: text;
+}
+
+.todo-text.completed {
+  color: #888;
+  font-style: italic;
+  text-decoration: line-through;
+}
+
+.task-buttons {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.task-btn {
+  background: none;
+  border: none;
+  color: #ff6f00;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.task-btn:hover {
+  color: #ff3d00;
+}
+
+.motivation-meter {
+  margin-top: 1rem;
+  font-size: 2.1rem;
+  user-select: none;
+  text-align: center;
+  width: 100%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.2rem 0.4rem;
+    max-width: 97vw;
+  }
+
+  .quote-top {
+    font-size: 1.1rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .logo-title h1 {
+    font-size: 1.1rem;
+  }
+
+  .todo-item {
+    font-size: .97rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .task-btn {
+    font-size: 0.97rem;
+  }
+
+  #todo-input,
+  #add-btn {
+    font-size: 0.97rem;
+  }
+}
